@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" id="root" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./src/output.css">
+</head>
+
+<body class="h-screen bg-gray-200 dark:bg-gray-800 transition-colors duration-500">
+    <nav
+        class="bg-white dark:bg-gray-900 fixed top-0 z-5 p-4 shadow-xl  w-full flex justify-between items-center transition-colors duration-500">
+        <div class="md:hidden">
+            <button onclick="handelMenu()">
+                <img src="./src/image/three-horizontal-lines-icon.svg" alt=""
+                    class="size-5  dark:bg-white dark:p-0.5 rounded-xl">
+            </button>
+
+        </div>
+        <div> <span class="text-lg font-black text-purple-900 md:ml-[250px]">DashBoard</span></div>
+        <div class="flex items-center gap-4">
+            <button onclick="handelTheme()">
+                <img src="./src/image/moon-icon.svg" alt=""
+                    class="size-5 rounded-xl dark:bg-white dark:p-0.5 hover:bg-amber-50/80 transition ">
+            </button>
+
+            <img src="./src/image/notification-alert-icon.svg" alt=""
+                class="size-5 rounded-xl dark:bg-white dark:p-0.5">
+            <img src="./src/image/user01.png" alt="" class="size-8 rounded-2xl">
+        </div>
+    </nav>
+
+    <div id="slid-bar"
+        class="hidden  fixed top-0 h-full w-[250px] z-10 bg-white dark:bg-gray-900 shadow-lg p-4 md:flex flex-col gap-2 transition-colors duration-500">
+        <div class="absolute right-2 md:hidden">
+            <button onclick="handelMenu()">
+                <img src="./src/image/close-round-icon.svg" alt=""
+                    class="size-5 bg-amber-50 rounded-2xl dark:bg-white dark:p-0.5">
+            </button>
+        </div>
+        <div class="flex items-center gap-2 mt-4">
+            <img src="./src/image/star-full-icon.svg" alt="" class="size-6 rounded-xl dark:bg-white dark:p-0.5 ">
+            <h1 class="text-purple-900 font-bold text-3xl">FinDash</h1>
+        </div>
+        <div class="mt-6">
+            <p class="pb-4 text-xs dark:text-white">MAIN MENU</p>
+            <ul class="flex flex-col gap-6">
+                <li class="hover:bg-purple-900 hover:p-2 hover:rounded-xl group  transition-all duration-300">
+                    <a href="#" class="flex items-center gap-2  ">
+                        <img src="./src/image/dashboard-report-icon.svg" alt=""
+                            class="size-6 rounded-xl group-hover:bg-white group-hover:p-1 dark:bg-white dark:p-0.5">
+                        <span class="group-hover:text-white dark:text-white">DashBoard</span>
+                    </a>
+                </li>
+                <li class="hover:bg-purple-900 hover:p-2 hover:rounded-xl group  transition-all duration-300">
+                    <a href="#" class="flex items-center gap-2">
+                        <img src="./src/image/saved-bookmark-icon.svg" alt=""
+                            class="size-6 rounded-xl group-hover:bg-white group-hover:p-1 dark:bg-white dark:p-0.5">
+                        <span class="group-hover:text-white dark:text-white">Trasaction</span>
+                    </a>
+                </li>
+                <li class="hover:bg-purple-900 hover:p-2 hover:rounded-xl group  transition-all duration-300">
+                    <a href="#" class="flex items-center gap-2">
+                        <img src="./src/image/search-icon.svg" alt=""
+                            class="size-6 rounded-xl group-hover:bg-white group-hover:p-1 dark:bg-white dark:p-0.5">
+                        <span class="group-hover:text-white dark:text-white">Analytics</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="mt-6">
+            <p class="pb-4 text-xs dark:text-white">MANAGEMENT</p>
+            <ul class="flex flex-col gap-6">
+                <li class="hover:bg-purple-900 hover:p-2 hover:rounded-xl group  transition-all duration-300">
+                    <a href="#" class="flex items-center gap-2">
+                        <img src="./src/image/group-icon.svg" alt=""
+                            class="size-6 rounded-xl group-hover:bg-white group-hover:p-1 dark:bg-white dark:p-0.5">
+                        <span class="group-hover:text-white dark:text-white">Customer</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+        <div class="mt-6">
+            <p class="pb-4 text-xs dark:text-white">SETTINGS</p>
+            <ul class="flex flex-col gap-6">
+                <li class="hover:bg-purple-900 hover:p-2 hover:rounded-xl group  transition-all duration-300">
+                    <a href="#" class="flex items-center gap-2">
+                        <img src="./src/image/lock-icon.svg" alt=""
+                            class="size-6 rounded-xl group-hover:bg-white group-hover:p-1 dark:bg-white dark:p-0.5">
+                        <span class="group-hover:text-white dark:text-white">Sing In</span>
+                    </a>
+                </li>
+                <li class="hover:bg-purple-900 hover:p-2 hover:rounded-xl group  transition-all duration-300">
+                    <a href="#" class="flex items-center gap-2">
+                        <img src="./src/image/power-off-icon.svg" alt=""
+                            class="size-6 rounded-xl group-hover:bg-white group-hover:p-1 dark:bg-white dark:p-0.5 ">
+                        <span class="group-hover:text-white dark:text-white">Sing Out</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+    </div>
+
+    <main class="ml-0 mt-16 relative p-4 md:ml-[250px] flex  flex-col gap-4 ">
+
+        <div class="flex flex-col flex-wrap sm:flex-row md:flex-row gap-4  ">
+            <div
+                class="bg-white dark:bg-gray-900  shadow-xl rounded-lg p-6 flex flex-col gap-2 md:flex-1 hover:scale-105 transition-all duration-300 hover:border hover:border-purple-900 ">
+                <p class="dark:text-white">Total Balance</p>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-purple-900 text-4xl font-bold">$84,254.38</span>
+                    <img src="./src/image/lock-icon.svg" alt="" class="size-6 rounded-lg dark:bg-white dark:p-0.5 ">
+                </div>
+
+                <div class="flex items-center gap-2 mt-5">
+                    <div class="bg-green-300 rounded-lg text-sm px-2">3.5%</div>
+                    <span class="dark:text-white">vs last month</span>
+                </div>
+            </div>
+            <div
+                class="bg-white dark:bg-gray-900 shadow-xl rounded-lg p-6 flex flex-col gap-2 md:flex-1 hover:scale-105 transition-all duration-300 hover:border hover:border-purple-900 ">
+                <p class="dark:text-white">Lost Balance</p>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-purple-900 text-4xl font-bold">$1,254.38</span>
+                    <img src="./src/image/filter-filtering-icon.svg" alt=""
+                        class="size-6 rounded-lg dark:bg-white dark:p-0.5">
+                </div>
+
+                <div class="flex items-center gap-2 mt-5">
+                    <div class="bg-red-300 rounded-lg text-sm px-2">3.5%</div>
+                    <span class="dark:text-white">vs last month</span>
+                </div>
+            </div>
+            <div
+                class="bg-white dark:bg-gray-900 shadow-xl rounded-lg p-6 flex flex-col gap-2  md:flex-1 hover:scale-105 transition-all duration-300 hover:border hover:border-purple-900 ">
+                <p class="dark:text-white">Current Balance</p>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-purple-900 text-4xl font-bold">$12,254.38</span>
+                    <img src="./src/image/info-circle-icon.svg" alt=""
+                        class=" size-6 rounded-lg dark:bg-white dark:p-0.5">
+                </div>
+
+                <div class="flex items-center gap-2 mt-5">
+                    <div class="bg-green-300 rounded-lg text-sm px-2">3.5%</div>
+                    <span class="dark:text-white">vs last month</span>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div
+                class="bg-white dark:bg-gray-900 shadow-xl rounded-lg p-6 flex flex-col gap-2 md:flex-1 transition-colors duration-500">
+                <p class="text-purple-900 text-2xl md:text-3xl font-semibold">Revenue Overview</p>
+                <div class="mt-4">
+                    <canvas id="myChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div>
+
+            <div>
+                <div
+                    class="bg-white dark:bg-gray-900 shadow-xl rounded-lg p-6 flex flex-col gap-2  transition-colors duration-500 ">
+                    <p class="text-purple-900 text-2xl md:text-3xl font-semibold">Recent Transactions</p>
+
+
+                    <div class="hidden mt-8 rounded-lg p-0 md:flex flex-row gap-4    justify-between items-center">
+                        <span class="text-gray-500 dark:text-white">TRANSACTIONS ID</span>
+                        <span class="text-gray-500 dark:text-white">DATE</span>
+                        <span class="text-gray-500 dark:text-white">DISCREPTION</span>
+                        <span class="text-gray-500 dark:text-white">AMOUNT</span>
+                        <span class="text-gray-500 dark:text-white">STATUS</span>
+
+                    </div>
+
+                    <div
+                        class="mt-8  bg-gray-300  rounded-lg p-4 flex flex-col gap-4 md:flex-row md:justify-between md:items-center md:bg-transparent md:p-0 transition-colors duration-500 dark:bg-gray-950">
+                        <span class="text-gray-500 dark:text-white">#TRX-1234568</span>
+                        <span class="text-gray-500 dark:text-white">2024-10-5</span>
+                        <span class="text-gray-500 dark:text-white">Client Pyament</span>
+                        <span class="font-bold dark:text-white">$1250.00</span>
+                        <div class="bg-green-200 text-green-400 py-1 rounded-lg px-2 w-fit font-bold">Completed</div>
+                    </div>
+                    <div
+                        class="mt-8  bg-gray-300 rounded-lg p-4 flex flex-col gap-4 md:flex-row md:justify-between md:items-center md:bg-transparent md:p-0 transition-colors duration-500 dark:bg-gray-950">
+                        <span class="text-gray-500 dark:text-white">#TRX-24678</span>
+                        <span class="text-gray-500 dark:text-white">2022-10-5</span>
+                        <span class="text-gray-500 dark:text-white"> Pyament</span>
+                        <span class="font-bold text-red-500">$-1250.00</span>
+                        <div class="bg-red-200 text-red-400 py-1 rounded-lg px-2 w-fit font-bold">Alert</div>
+                    </div>
+                    <div
+                        class="mt-8  bg-gray-300 rounded-lg p-4 flex flex-col gap-4 md:flex-row md:justify-between md:items-center md:bg-transparent md:p-0 transition-colors duration-500 dark:bg-gray-950">
+                        <span class="text-gray-500 dark:text-white">#TRX-579412</span>
+                        <span class="text-gray-500 dark:text-white">2024-11-5</span>
+                        <span class="text-gray-500 dark:text-white">Customer Pyament</span>
+                        <span class="font-bold dark:text-white">$120.00</span>
+                        <div class="bg-green-200 text-green-400 py-1 rounded-lg px-2 w-fit font-bold">Completed</div>
+                    </div>
+                    <div
+                        class="mt-8  bg-gray-300 rounded-lg p-4 flex flex-col gap-4 md:flex-row md:justify-between md:items-center md:bg-transparent md:p-0 transition-colors duration-500 dark:bg-gray-950">
+                        <span class="text-gray-500 dark:text-white">#TRX-1032545</span>
+                        <span class="text-gray-500 dark:text-white">2024-10-5</span>
+                        <span class="text-gray-500 dark:text-white">Client Pyament</span>
+                        <span class="font-bold text-yellow-500">$1250.00</span>
+                        <div class="bg-yellow-200 text-yellow-400 py-1 rounded-lg px-2 w-fit font-bold">Pending</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./src/chart.js"></script>
+    <script src="./src/script.js"></script>
+</body>
+
+</html>
